@@ -1,0 +1,46 @@
+/* Gentle scroll-led motion for the public experience. It never hijacks scrolling. */
+html.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity .72s cubic-bezier(.2,.8,.2,1), transform .72s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.has-scroll-reveal .scroll-reveal[data-reveal-direction="left"] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+html.has-scroll-reveal .scroll-reveal[data-reveal-direction="right"] {
+  transform: translate3d(34px, 0, 0);
+}
+
+html.has-scroll-reveal .scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-parallax {
+  translate: 0 var(--scroll-shift, 0px);
+  transition: translate .22s ease-out;
+  will-change: translate;
+}
+
+@media (max-width: 640px) {
+  .scroll-parallax {
+    translate: 0 var(--scroll-shift-mobile, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveal .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-parallax {
+    translate: none;
+    transition: none;
+  }
+}
