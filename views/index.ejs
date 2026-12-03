@@ -26,6 +26,19 @@
     if (planId === 'starter' || planId === 'basic') return 'Starter';
     return 'نشط';
   }; %>
+  <% const getProjectPreviewType = (project) => {
+    const searchableProjectText = [
+      project && project.category,
+      project && project.title,
+      project && project.description,
+      ...(project && Array.isArray(project.technologies) ? project.technologies : [])
+    ].filter(Boolean).join(' ').toLowerCase();
+    if (/(mobile|react native|expo|android|ios|flutter|موبايل|هاتف)/i.test(searchableProjectText)) return 'mobile';
+    if (/(ai|gpt|llm|chatbot|assistant|neural|ذكاء اصطناعي|شات)/i.test(searchableProjectText)) return 'ai';
+    if (/(game|unity|phaser|godot|لعبة|ألعاب|قيادة)/i.test(searchableProjectText)) return 'game';
+    if (/(api|backend|express|fastapi|django|endpoint|rest)/i.test(searchableProjectText)) return 'api';
+    return 'web';
+  }; %>
 
   <main class="hero brand-hero">
     <div class="container brand-hero-grid">
@@ -181,16 +194,7 @@
         <div class="projects-grid recent-projects-grid">
           <% safeRecentProjects.forEach(project => { %>
             <div class="project-card project-card-recent">
-              <div class="project-image <%= project.images && project.images.length > 0 ? 'has-cover' : '' %>" style="position:relative;">
-                <% if (project.images && project.images.length > 0) { %>
-                  <img src="<%= String(project.images[0] || '').startsWith('/') ? project.images[0] : '/' + project.images[0] %>" alt="<%= project.title %>" class="project-cover" onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('image-failed');">
-                  <span class="image-fallback-label"><%= project.title %></span>
-                <% } else { %>
-                  <div class="placeholder-img">
-                    <span><%= project.title %></span>
-                  </div>
-                <% } %>
-              </div>
+              <%- include('partials/project-preview', { project, showVisibility: false, getProjectPreviewType }) %>
               <div class="project-info">
                 <% const isWishlistedRecent = user && user.role === 'user' && Array.isArray(wishlistProjectIds) && wishlistProjectIds.includes(project.id); %>
                 <% if (user && user.role === 'user') { %>
@@ -324,29 +328,7 @@
             data-sales="<%= project.trustSignals ? Number(project.trustSignals.salesCount || 0) : 0 %>"
             data-featured="<%= project.trustSignals && project.trustSignals.isTopSeller ? '1' : '0' %>"
             data-created-at="<%= project.createdAt || '' %>">
-            <div class="project-image <%= project.images && project.images.length > 0 ? 'has-cover' : '' %>" style="position:relative;">
-              <% if (project.visibility && project.visibility !== 'public') { %>
-                <span class="sale-badge" style="position:absolute; top:12px; right:12px; z-index:2;">
-                  <% if (project.visibility === 'subscribers') { %>
-                    للمشتركين
-                  <% } else if (project.visibility === 'starter' || project.visibility === 'basic') { %>
-                    Starter
-                  <% } else if (project.visibility === 'pro') { %>
-                    Pro
-                  <% } else if (project.visibility === 'business' || project.visibility === 'premium') { %>
-                    Business
-                  <% } %>
-                </span>
-              <% } %>
-              <% if (project.images && project.images.length > 0) { %>
-                <img src="<%= String(project.images[0] || '').startsWith('/') ? project.images[0] : '/' + project.images[0] %>" alt="<%= project.title %>" class="project-cover" onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('image-failed');">
-                <span class="image-fallback-label"><%= project.title %></span>
-              <% } else { %>
-                <div class="placeholder-img">
-                  <span><%= project.title %></span>
-                </div>
-              <% } %>
-            </div>
+            <%- include('partials/project-preview', { project, showVisibility: true, getProjectPreviewType }) %>
             <div class="project-info">
               <% const isWishlisted = user && user.role === 'user' && Array.isArray(wishlistProjectIds) && wishlistProjectIds.includes(project.id); %>
               <% if (user && user.role === 'user') { %>
