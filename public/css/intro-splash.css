@@ -101,13 +101,63 @@ body.intro-lock {
   justify-items: center;
   gap: 17px;
   width: min(90vw, 580px);
-  padding: 30px;
+  padding: clamp(28px, 5vw, 50px) clamp(22px, 5vw, 54px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 34px;
+  background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.035));
+  box-shadow: 0 30px 90px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.15), 0 0 0 1px rgba(217,255,63,.04);
+  backdrop-filter: blur(18px);
   color: #f7fafc;
   text-align: center;
   animation: codentraIntroContentIn .8s cubic-bezier(.2,.8,.2,1) both;
 }
 
+.codentra-intro-content::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -15%;
+  width: 65%;
+  height: 75%;
+  border-radius: 50%;
+  background: rgba(217,255,63,.1);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.codentra-intro-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.11);
+  color: rgba(247,250,252,.43);
+  font: 800 .49rem/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .12em;
+}
+
+.codentra-intro-meta span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--codentra-accent, #d9ff3f);
+}
+
+.codentra-intro-meta i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--codentra-accent, #d9ff3f);
+  box-shadow: 0 0 0 4px rgba(217,255,63,.1), 0 0 14px rgba(217,255,63,.7);
+}
+
 .codentra-intro-kicker {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -123,6 +173,8 @@ body.intro-lock {
 }
 
 .codentra-intro-wordmark {
+  position: relative;
+  z-index: 1;
   color: #f7fafc;
   font: 900 clamp(3.2rem, 10vw, 7.4rem)/.84 Arial, sans-serif;
   letter-spacing: -.1em;
@@ -133,12 +185,62 @@ body.intro-lock {
   color: var(--codentra-accent, #d9ff3f);
 }
 
+.codentra-intro-value {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(247,250,252,.48);
+  font: 800 .53rem/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .14em;
+}
+
+.codentra-intro-value i {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--codentra-accent, #d9ff3f), transparent);
+}
+
+.codentra-intro-content p,
+.codentra-intro-points,
+.codentra-intro-progress,
+.codentra-intro-status {
+  position: relative;
+  z-index: 1;
+}
+
 .codentra-intro-content p {
   max-width: 430px;
   margin: 0;
   color: rgba(247,250,252,.68);
   font-size: clamp(.9rem, 2vw, 1.1rem);
   line-height: 1.8;
+}
+
+.codentra-intro-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,.1);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.codentra-intro-points span {
+  display: grid;
+  gap: 6px;
+  color: rgba(247,250,252,.66);
+  font-size: .56rem;
+}
+
+.codentra-intro-points span + span {
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+
+.codentra-intro-points b {
+  color: var(--codentra-accent, #d9ff3f);
+  font: 800 .52rem/1 "SFMono-Regular", Consolas, monospace;
 }
 
 .codentra-intro-progress {
@@ -171,7 +273,7 @@ body.intro-lock {
   top: 50%;
   right: 0;
   left: 0;
-  z-index: 7;
+  z-index: 5;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(217,255,63,.65) 22%, rgba(255,255,255,.8) 50%, rgba(217,255,63,.65) 78%, transparent);
   box-shadow: 0 0 20px rgba(217,255,63,.3);
@@ -245,11 +347,22 @@ body.intro-lock {
 @media (max-width: 640px) {
   .codentra-intro-content {
     gap: 14px;
-    padding: 20px;
+    width: min(92vw, 520px);
+    padding: 22px 18px;
+    border-radius: 26px;
+  }
+
+  .codentra-intro-meta {
+    font-size: .43rem;
+    letter-spacing: .07em;
   }
 
   .codentra-intro-wordmark {
     font-size: clamp(3rem, 17vw, 5rem);
+  }
+
+  .codentra-intro-points span {
+    font-size: .48rem;
   }
 
   .codentra-intro-glow {
