@@ -1,0 +1,49 @@
+/* Branded cursor for pointer devices only; touch devices keep their native behavior. */
+@media (hover: hover) and (pointer: fine) {
+  body.has-codentra-cursor,
+  body.has-codentra-cursor * {
+    cursor: none !important;
+  }
+
+  .codentra-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #10130c;
+    border-radius: 50%;
+    background: var(--codentra-accent, #d9ff3f);
+    box-shadow: 0 0 0 5px rgba(217,255,63,.16), 0 0 24px rgba(217,255,63,.58);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -50%, 0) scale(.72);
+    transition: opacity .2s ease, transform .18s cubic-bezier(.2,.8,.2,1), background .2s ease, box-shadow .2s ease;
+    will-change: transform;
+  }
+
+  .codentra-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .codentra-cursor.is-hovering {
+    background: #fff;
+    box-shadow: 0 0 0 7px rgba(217,255,63,.18), 0 0 30px rgba(217,255,63,.78);
+    transform: translate3d(-50%, -50%, 0) scale(1.45);
+  }
+
+  .codentra-cursor.is-clicking {
+    transform: translate3d(-50%, -50%, 0) scale(.55);
+  }
+
+  html[data-theme="light"] .codentra-cursor {
+    border-color: #fff;
+    box-shadow: 0 0 0 5px rgba(109,133,0,.16), 0 0 24px rgba(109,133,0,.4);
+  }
+
+  html[data-theme="light"] .codentra-cursor.is-hovering {
+    background: #6d8500;
+    box-shadow: 0 0 0 7px rgba(109,133,0,.16), 0 0 30px rgba(109,133,0,.45);
+  }
+}
