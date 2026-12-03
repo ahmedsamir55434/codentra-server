@@ -190,3 +190,61 @@ html.is-scrolling .glass-card {
 }
 
 @media (prefers-reduced-motion: reduce) { .main-header .nav-pill-featured, .btn-primary::after { animation: none; transition: none; } }
+
+/* Keep the workflow rail balanced on narrow screens: label + CTA above, ticker below. */
+@media (max-width: 900px) {
+  .phase2-rail-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label cta"
+      "track track";
+    align-items: center;
+    gap: 12px 16px;
+    min-height: 0;
+    padding: 14px 15px;
+  }
+
+  .phase2-rail-label {
+    grid-area: label;
+    justify-self: end;
+  }
+
+  .phase2-rail-cta {
+    grid-area: cta;
+    justify-self: start;
+  }
+
+  .phase2-rail-track {
+    grid-area: track;
+    grid-column: auto;
+    grid-row: auto;
+    order: initial;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 12px;
+    border-top: 1px solid var(--codentra-line);
+  }
+}
+
+@media (max-width: 480px) {
+  .phase2-rail-inner {
+    gap: 10px 10px;
+    padding: 12px;
+  }
+
+  .phase2-rail-label {
+    font-size: .54rem;
+    letter-spacing: .1em;
+  }
+
+  .phase2-rail-cta {
+    padding: 9px 10px;
+    font-size: .62rem;
+  }
+
+  .phase2-rail-track {
+    gap: 10px;
+    font-size: .68rem;
+  }
+}
